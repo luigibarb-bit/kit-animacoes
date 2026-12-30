@@ -1,0 +1,4 @@
+@font-face{font-family:Kit;font-weight:400;src:url(../../fontes/Inter-Regular.woff)}
+@font-face{font-family:Kit;font-weight:500;src:url(../../fontes/Inter-Medium.woff)}
+@font-face{font-family:Kit;font-weight:600 900;src:url(../../fontes/Inter-SemiBold.woff)}
+*{margin:0;box-sizing:border-box}html,body{width:1920px;height:1080px;overflow:hidden;font-family:Kit,'Segoe UI',Arial,sans-serif}

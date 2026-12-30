@@ -1,0 +1,22 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<style>body{color:#fff}#cam{position:absolute;inset:0;transform-origin:50% 52%}
+.n{position:absolute;top:360px;left:0;width:0;display:flex;justify-content:center;font-weight:700;font-size:260px;letter-spacing:-8px;line-height:1;white-space:nowrap}
+.r{position:absolute;top:690px;width:3px;margin-left:-1px;background:currentColor}
+#m,#p{position:absolute;left:0;width:100%;text-align:center}#m{top:142px;font-size:38px;letter-spacing:6px;opacity:.55}#p{top:912px;font-size:54px}
+#i{position:absolute;left:957px;top:664px;width:6px;height:152px;border-radius:3px}#v{position:absolute;inset:-60px}</style>
+<div id="cam"><div id="m"></div><div id="f"></div><div id="i"></div><div id="p"></div></div><div id="v"></div>
+<script src="base.js"></script><script>
+window.PADRAO={titulo:'MARCO DO CANAL',numero:1000,passo:100,legenda:'Primeiros mil inscritos',prefixo:'',sufixo:'',cor:'#c98a5b',fundo:'#0a0a0a',texto:'#ffffff'};
+Object.assign(D,window.PADRAO,window.DADOS);window.DUR=4;
+const P=1000,N=+D.numero,passo=+D.passo||N/10,voltas=Math.min(10,Math.floor(N/passo)),ini=N-voltas*passo,f=document.getElementById('f');
+document.body.style.background=D.fundo;document.body.style.color=D.texto;m.textContent=D.titulo;p.textContent=D.legenda;i.style.background=D.cor;v.style.background=`radial-gradient(ellipse at 50% 48%,transparent 42%,${com(D.fundo,.95)} 92%)`;
+const fmt=x=>D.prefixo+x.toLocaleString('pt-BR',{useGrouping:'always',maximumFractionDigits:2})+D.sufixo,ns=[],rs=[];
+for(let k=0;k<=voltas+3;k++){const d=el('div','n',f);el('span','',d).textContent=fmt(ini+k*passo);ns.push(d)}
+{const L=Math.max(...ns.map(d=>d.firstChild.textContent.length));if(L>6)ns.forEach(d=>d.style.fontSize=260*6/L+'px'),ns.forEach(d=>d.style.top=360+130*(1-6/L)+'px')}
+for(let k=0;k<=(voltas+3)*10;k++){const d=el('div','r',f),h=k%5?62:96;d.style.height=h+'px';d.style.marginTop=(96-h)/2+'px';rs.push(d)}
+const pos=t=>{const T=2.55,a=voltas+.12;if(t<T)return .6+(a-.6)*(1-Math.pow(1-t/T,2.7));const u=t-T;return voltas+.12*Math.exp(-7*u)*Math.cos(9*u)};
+window.setT=t=>{const v=pos(t),vel=Math.abs(v-pos(Math.max(0,t-1/60)))*P;
+ ns.forEach((d,k)=>{const x=960+(k-v)*P,q=Math.abs(x-960)/P;d.style.transform=`translateX(${x}px) scale(${1-.32*suave(q)})`;d.style.opacity=1-.62*suave(q);d.style.filter=`blur(${(3.2*suave(q)+Math.min(16,vel*.1)).toFixed(2)}px)`;d.style.display=q>2.2?'none':'flex'});
+ rs.forEach((d,k)=>{const x=960+(k/10-v)*P*.4545,q=Math.abs(x-960)/960;d.style.transform=`translateX(${x}px)`;d.style.opacity=k==voltas*10&&t>2.5?0:lim((k%5?.34:.62)*(1.05-q*.9));d.style.display=q>1.1?'none':'block'});
+ cam.style.transform=`scale(${1.32-.32*suave(t/2.9)})`;const a=suave((t-2.45)/.7);p.style.opacity=a*.65;p.style.transform=`translateY(${(1-a)*26}px)`;const g=t>2.5?Math.exp(-Math.max(0,t-2.55)*3):0;i.style.boxShadow=`0 0 ${26+70*g}px ${com(D.cor,g>.05?.87:.53)}`};
+pronto()</script></html>
